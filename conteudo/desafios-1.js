@@ -235,8 +235,8 @@ DESAFIOS["Estrutura e formação das palavras"] = {
     ["“O combate” vem do verbo “combater”. Isso é derivação:", "regressiva|sufixal|prefixal|imprópria", "A palavra nova é menor que a original."],
     ["Qual é uma palavra primitiva?", "pedra|pedreiro|pedrada|apedrejar", "Não vem de nenhuma outra."],
     ["“Embora” vem de “em boa hora”. É um caso de:", "composição por aglutinação|justaposição|prefixação|sufixação", "Na junção, sons se perderam."],
-    ["Em “cafezal”, o sufixo “-zal” indica:", "plantação|profissão|diminutivo|negação", "Cafezal é uma plantação de café."],
-    ["Em “televisão”, o elemento “tele” significa:", "distância|imagem|som|rapidez", "Ver à distância."],
+    ["Em “cafezal”, o sufixo dá a ideia de:", "plantação|profissão|diminutivo|negação", "Cafezal é uma plantação de café."],
+    ["Em “televisão”, o elemento “tele” significa:", "distância|imagem|som|rapidez", "Ver de longe."],
   ],
   vc: [
     ["“Desleal” é formada com prefixo.", true, "des- + leal."],

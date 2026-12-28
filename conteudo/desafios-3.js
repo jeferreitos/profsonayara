@@ -90,7 +90,7 @@ DESAFIOS["Predicado e transitividade verbal"] = {
     ["Ordem: sujeito → verbo → objeto direto → objeto indireto", "o carteiro|entregou|a caixa|ao porteiro", "Entregar algo a alguém."],
   ],
   frase: [
-    "Escreva um mini-drama usando “dar”, “emprestar” ou “contar” com os dois objetos.",
+    "Escreva um minidrama usando “dar”, “emprestar” ou “contar” com os dois objetos.",
     "Crie a frase mais curta e dramática possível com um verbo intransitivo.",
   ],
 };
@@ -104,7 +104,7 @@ DESAFIOS["Porque, porquê, por que e por quê"] = {
     ["“Por que você chorou?” está escrito certo.", true, "Pergunta: separado."],
     ["“Chorei por que o filme era triste” está escrito certo.", false, "Resposta: “porque”."],
     ["“Você está rindo por quê?” está escrito certo.", true, "No fim: com acento."],
-    ["“Me explique o porque disso” está escrito certo.", false, "Depois de artigo: “o porquê”."],
+    ["“Explique-me o porque disso” está escrito certo.", false, "Depois de artigo: “o porquê”."],
     ["“Não sei por que ele saiu” está escrito certo.", true, "Equivale a “por qual motivo”."],
     ["“Fui embora porquê estava tarde” está escrito certo.", false, "É “porque”."],
     ["“Esse é o ideal por que lutamos” está escrito certo.", true, "Equivale a “pelo qual”."],
@@ -118,7 +118,7 @@ DESAFIOS["Porque, porquê, por que e por quê"] = {
   ],
   dig: [
     ["Complete: “___ o céu é azul?”", "por que", "Pergunta: separado."],
-    ["Complete: “Saí de casa ___ estava calor.”", "porque", "Explicação: junto."],
+    ["Complete: “Saí de casa ___ fazia muito calor.”", "porque", "Explicação: junto."],
     ["Complete: “Ninguém entende o ___ dessa confusão.”", "porquê", "Depois de artigo."],
     ["Complete: “Ela foi embora e não disse ___.”", "por quê", "No fim da frase."],
   ],
@@ -167,7 +167,7 @@ DESAFIOS["Concordância nominal"] = {
 DESAFIOS["Concordância verbal"] = {
   m: [
     ["“___ muitos anos que não te vejo.”", "Faz|Fazem|Fazemos|Fizeram", "Tempo decorrido: singular."],
-    ["“Os Estados Unidos ___ um grande país.”", "são|é|foi|somos", "Com artigo no plural, verbo no plural."],
+    ["“Os Estados Unidos ___ muitos turistas.”", "recebem|recebe|recebemos|recebeu", "Com artigo no plural, verbo no plural."],
     ["“___-se de problemas graves.”", "Trata|Tratam|Tratamos|Tratem", "Com preposição, fica no singular."],
   ],
   vc: [

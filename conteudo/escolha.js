@@ -105,7 +105,7 @@ const TEMAS = [
     perguntas: [
       q("Qual é a pronúncia correta?", ["RU-brica", "ru-BRI-ca", "rubri-CA", "ru-bri-CÁ"], 1, "“Rubrica” é paroxítona."),
       q("Qual palavra está correta?", ["adevogado", "adivogado", "advogado", "devogado"], 2, "Não há vogal entre o d e o v."),
-      q("Qual palavra está correta?", ["mendigo", "mendingo", "mindingo", "mendinho"], 0, "Sem “n” antes do g."),
+      q("Qual palavra está correta?", ["mendigo", "mendingo", "mindingo", "mindigo"], 0, "Sem “n” antes do g."),
       q("Qual palavra está correta?", ["bandeija", "bandêija", "bandeja", "bandega"], 2, "Bandeja não tem “i”."),
       q("A palavra “gratuito” se pronuncia:", ["gra-tu-Í-to", "gra-TUI-to", "GRA-tuito", "gratu-i-TO"], 1, "“ui” forma um ditongo."),
       q("Qual palavra está correta?", ["previlégio", "previlégeo", "privilégeo", "privilégio"], 3, "Começa com “pri”."),
@@ -180,7 +180,7 @@ const TEMAS = [
   {
     nome: "Plural de ter, vir, ver, crer, ler e dar",
     perguntas: [
-      q("“Eles ___ muitos amigos.” (ter)", ["tem", "têm", "teem", "tēem"], 1, "Ele tem, eles têm."),
+      q("“Eles ___ muitos amigos.” (ter)", ["tem", "têm", "teem", "têem"], 1, "Ele tem, eles têm."),
       q("“Elas ___ de ônibus.” (vir)", ["vem", "veem", "vêm", "vêem"], 2, "Ele vem, eles vêm."),
       q("“Eles ___ o jogo pela TV.” (ver)", ["veem", "vêem", "vêm", "vem"], 0, "Ele vê, eles veem (sem acento)."),
       q("“Elas ___ um livro por mês.” (ler)", ["lêem", "lêm", "lem", "leem"], 3, "Ele lê, eles leem."),

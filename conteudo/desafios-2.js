@@ -27,7 +27,7 @@ DESAFIOS["Vírgula e conjunções na coordenação"] = {
     ["Toque na palavra que pede uma vírgula logo depois.", "[Sim] pode contar comigo.", "“Sim” no começo pede vírgula."],
   ],
   dig: [
-    ["Reescreva com vírgula: Júlia venha jantar.", "júlia, venha jantar", "Vírgula depois do vocativo."],
+    ["Reescreva com vírgula: Maria venha jantar.", "maria, venha jantar", "Vírgula depois do vocativo."],
     ["Reescreva com vírgula: Se puder me ligue.", "se puder, me ligue", "A condição veio antes."],
     ["Reescreva com vírgula: Adoro pizza mas hoje quero salada.", "adoro pizza, mas hoje quero salada", "Vírgula antes de “mas”."],
   ],
@@ -39,7 +39,7 @@ DESAFIOS["Vírgula e conjunções na coordenação"] = {
 
 DESAFIOS["Ortoépia e prosódia"] = {
   m: [
-    ["Qual é a pronúncia correta de “Nobel”?", "no-BEL|NO-bel|NÓ-bel|no-BÉU", "“Nobel” é oxítona."],
+    ["Qual é a pronúncia correta de “Nobel”?", "no-BEL|NO-bel|NÓ-bel|NÔ-bel", "“Nobel” é oxítona."],
     ["Qual está correta?", "meteorologia|metereologia|meteriologia|metreologia", "Vem de “meteoro”."],
     ["Qual está correta?", "asterisco|asterístico|asteristico|asterix", "Vem de “áster” (estrela)."],
     ["Qual está correta?", "beneficente|beneficiente|benificente|beneficênte", "Sem “i” depois do “c”."],
@@ -103,7 +103,7 @@ DESAFIOS["Antônimos"] = {
     ["Escreva o antônimo de “fácil”.", "difícil", "Com acento!"],
     ["Escreva o antônimo de “presente” (na chamada).", "ausente", "Presente × ausente."],
     ["Escreva o antônimo de “possível” usando prefixo.", "impossível", "im- + possível."],
-    ["Escreva o antônimo de “permitir”.", "proibir|impedir|vetar", "Várias palavras servem."],
+    ["Escreva o antônimo de “permitir”.", "proibir|impedir|vetar|negar", "Várias palavras servem."],
   ],
   frase: [
     "Escreva um slogan usando um par de antônimos.",
@@ -206,7 +206,7 @@ DESAFIOS["Advérbio"] = {
     ["Toque no advérbio de intensidade.", "Esse bolo está [muito] bom.", "Intensifica “bom”."],
     ["Toque nos dois advérbios.", "[Ontem] ele chegou [cedo].", "Os dois indicam tempo."],
     ["Toque no advérbio de negação.", "Eu [não] vi nada.", "“Nada” é pronome."],
-    ["Toque na locução adverbial.", "Saíram [às pressas] da sala.", "Duas palavras, um advérbio."],
+    ["Toque na locução adverbial.", "Eles saíram [às pressas].", "Duas palavras, um advérbio."],
   ],
   dig: [
     ["Forme o advérbio com “-mente”: feliz → ___", "felizmente", "feliz + mente."],
@@ -223,7 +223,7 @@ DESAFIOS["Ditongos abertos e acentos diferenciais"] = {
   m: [
     ["Qual está correta?", "constrói|constroi|construi|cônstroi", "Oxítona com ditongo aberto."],
     ["Qual está correta?", "Coreia|Coréia|Corêia|Coreía", "Paroxítona: sem acento."],
-    ["Em qual frase o acento está certo?", "Preciso pôr o lixo para fora.|Feche, pôr favor.|Ele pára o carro.|Que pêlo macio!", "Só o verbo “pôr” leva acento."],
+    ["Em qual frase o acento está certo?", "Preciso pôr o lixo para fora.|Feche, pôr favor.|Ele pára o carro.|Que pêlo macio!", "Aqui só o verbo “pôr” leva acento."],
   ],
   vc: [
     ["“Assembléia” está escrito certo.", false, "É “assembleia”."],
