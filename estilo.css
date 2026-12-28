@@ -21,3 +21,6 @@ button:disabled { opacity: .5; cursor: default; }
 .barra { display: flex; justify-content: space-between; font-size: 1.3rem; }
 .erro { color: #ffb3b3; }
 @media (max-width: 560px) { .opcoes { grid-template-columns: 1fr; } }
+.assuntos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; text-align: left; }
+.assuntos label { display: flex; align-items: center; gap: 10px; background: #ffffff22; border-radius: 10px; padding: 12px; cursor: pointer; }
+.assuntos input { width: 22px; height: 22px; flex: none; margin: 0; }

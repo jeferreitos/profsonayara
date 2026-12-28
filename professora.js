@@ -134,9 +134,23 @@ function opcoes(revelar) {
 
 function desenhar() {
   if (jogo.fase === "inicio") {
-    const select = el("select", {}, ...TEMAS.map((t, i) => el("option", { value: i }, `${t.nome} (${t.perguntas.length} perguntas)`)));
-    return mostrar(el("h1", {}, "Quiz de Português"), el("p", {}, "Escolha o tema da aula:"), select,
-      botao("Abrir sala", () => abrirSala(TEMAS[select.value])));
+    const marcas = TEMAS.map((t, i) => el("input", { type: "checkbox", value: i }));
+    const resumo = el("p", {});
+    const abrir = botao("Abrir sala", () => {
+      // Na ordem da lista, um assunto de cada vez.
+      const perguntas = marcas.filter((m) => m.checked)
+        .flatMap((m) => TEMAS[m.value].perguntas.map((p) => ({ ...p, assunto: TEMAS[m.value].nome })));
+      abrirSala({ perguntas });
+    });
+    const atualizar = () => {
+      const n = marcas.reduce((s, m) => s + (m.checked ? TEMAS[m.value].perguntas.length : 0), 0);
+      resumo.textContent = n ? `${n} perguntas selecionadas` : "Marque pelo menos um assunto";
+      abrir.disabled = !n;
+    };
+    const lista = el("div", { className: "assuntos", onchange: atualizar },
+      ...TEMAS.map((t, i) => el("label", {}, marcas[i], `${t.nome} (${t.perguntas.length})`)));
+    atualizar();
+    return mostrar(el("h1", {}, "Quiz de Português"), el("p", {}, "Marque os assuntos da aula:"), lista, resumo, abrir);
   }
   if (jogo.fase === "espera") {
     const endereco = new URL(`./?sala=${codigo}`, location.href).href;
@@ -159,6 +173,7 @@ function desenhar() {
       el("div", { className: "barra" },
         el("span", {}, `Pergunta ${jogo.n + 1} de ${jogo.tema.perguntas.length} · sala ${codigo}`),
         el("strong", { id: "tempo" }, `${TEMPO}s`)),
+      el("p", {}, pergunta().assunto),
       el("h2", {}, pergunta().p), opcoes(false),
       el("p", { id: "contagem" }, `0 de ${jogo.jogadores.size} responderam`),
       botao("Encerrar agora", encerrar));
