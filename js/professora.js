@@ -716,7 +716,8 @@ function telaInicio() {
   mostrar(el("div", { class: "inicio" },
     recorte("Língua Afiada", "logo"),
     el("p", { class: "grande-texto" }, "O jogo de português em que a turma inteira joga até o final."),
-    el("a", { class: "botao claro", href: "editor.html" }, "✏️ Minhas perguntas"),
+    el("div", { class: "linha" }, el("a", { class: "botao claro", href: "editor.html" }, "✏️ Minhas perguntas"),
+      botao("Sair", sairDaConta, { class: "botao claro" })),
     recente && el("div", { class: "cartao aviso" },
       el("p", {}, `Há uma partida em andamento: sala ${salva.codigo}, rodada ${salva.i + 1} de ${salva.rodadas.length}.`),
       el("div", { class: "linha" }, botao("Continuar partida", () => continuar(salva)),
@@ -1078,11 +1079,14 @@ addEventListener("keydown", (e) => {
 
 window.onbeforeunload = () => (["inicio", "fim"].includes(J.fase) ? undefined : true);
 
-desenhar();
-const chaveSalva = localStorage.getItem(CHAVE_PROF);
-if (chaveSalva) {
-  carregarProprias(chaveSalva).then((lista) => {
+function abrirTelao() {
+  desenhar();
+  carregarProprias().then((lista) => {
     J.proprias = lista;
     if (J.fase === "inicio") telaInicio();
   }).catch(() => {}); // sem internet, usa a cópia guardada neste computador
 }
+temSessao().then((ok) => (ok ? abrirTelao() : telaLogin("Língua Afiada", () => {
+  J.proprias = [];
+  abrirTelao();
+})));

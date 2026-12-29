@@ -1,36 +1,11 @@
 // A professora cria as próprias perguntas. Elas ficam guardadas na internet,
-// protegidas por uma palavra-chave que só ela sabe.
+// na conta dela.
 
 const TIPOS = ["escolha", "certo", "erro", "raiox", "monta", "digita", "frase", "desenho"];
-let chave = localStorage.getItem(CHAVE_PROF) || "";
 let proprias = lerJSON(CACHE_PROPRIAS, []);
 let edicao = null; // pergunta sendo editada
 let ultimo = { t: "escolha", assunto: "" }; // para cadastrar várias em sequência
 let aviso = "";
-
-function telaChave(erro = "") {
-  const campo = el("input", { type: "password", minLength: 6, maxLength: 60, placeholder: "Sua palavra-chave", autocomplete: "current-password" });
-  mostrar(recorte("Minhas perguntas"),
-    el("div", { class: "cartao" },
-      el("p", {}, "Digite uma palavra-chave com pelo menos 6 letras ou números. Ela guarda as suas perguntas: use a mesma no computador de casa e no da escola."),
-      el("p", {}, "Escolha algo que os alunos não adivinhem e anote, porque não há como recuperar.")),
-    erro && el("p", { class: "erro" }, erro),
-    el("form", { onsubmit: async (e) => {
-      e.preventDefault();
-      const nova = campo.value.trim();
-      if (nova.length < 6) return campo.focus();
-      try {
-        proprias = await carregarProprias(nova);
-        chave = nova;
-        localStorage.setItem(CHAVE_PROF, chave);
-        aviso = proprias.length ? `${proprias.length} pergunta(s) carregada(s).` : "Ainda não há perguntas com essa palavra-chave. Pode criar a primeira!";
-        telaPrincipal();
-      } catch {
-        telaChave("Não consegui acessar o servidor. Confira a internet e tente de novo.");
-      }
-    } }, campo, el("button", { type: "submit", class: "botao grande" }, "Entrar")),
-    el("a", { class: "botao claro", href: "professora.html" }, "← Voltar ao jogo"));
-}
 
 // Campos de cada tipo de pergunta. Devolve os elementos e uma função que lê o que foi preenchido.
 function campos(t, q) {
@@ -153,7 +128,7 @@ async function gravar(lista, mensagem) {
   const status = $(".status");
   status.textContent = "Salvando…";
   try {
-    await salvarProprias(chave, lista);
+    await salvarProprias(lista);
     proprias = lista;
     edicao = null;
     aviso = mensagem;
@@ -212,14 +187,7 @@ function telaPrincipal() {
 
   mostrar(recorte("Minhas perguntas"),
     el("div", { class: "linha" }, el("a", { class: "botao claro", href: "professora.html" }, "← Voltar ao jogo"),
-      botao("Trocar palavra-chave", () => {
-        localStorage.removeItem(CHAVE_PROF);
-        localStorage.removeItem(CACHE_PROPRIAS);
-        chave = "";
-        proprias = [];
-        edicao = null;
-        telaChave();
-      }, { class: "botao claro" })),
+      botao("Sair", sairDaConta, { class: "botao claro" })),
     formulario,
     el("h2", {}, proprias.length ? `${proprias.length} pergunta(s) sua(s)` : "Suas perguntas aparecem aqui"),
     [...grupos].map(([assunto, itens]) => [el("h3", {}, assunto), itens.map((q) => el("div", { class: "cartao item" },
@@ -230,10 +198,11 @@ function telaPrincipal() {
       } }, "🗑️")))]));
 }
 
-if (chave) {
+function abrirEditor() {
+  proprias = lerJSON(CACHE_PROPRIAS, []);
   telaPrincipal();
   // Atualiza com o que foi salvo em outro computador.
-  carregarProprias(chave).then((lista) => {
+  carregarProprias().then((lista) => {
     if (JSON.stringify(lista) === JSON.stringify(proprias)) return;
     proprias = lista;
     telaPrincipal();
@@ -241,4 +210,5 @@ if (chave) {
     aviso = "Sem internet: mostrando a cópia deste computador.";
     telaPrincipal();
   });
-} else telaChave();
+}
+temSessao().then((ok) => (ok ? abrirEditor() : telaLogin("Minhas perguntas", abrirEditor)));

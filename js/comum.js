@@ -151,24 +151,72 @@ function desenhoSVG(tracos) {
   return `<svg viewBox="0 0 1000 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">${linhas}</svg>`;
 }
 
-// ---------- Perguntas da professora ----------
-const CHAVE_PROF = "la-chave";
+// ---------- Perguntas e login da professora ----------
 const CACHE_PROPRIAS = "la-proprias";
 
 const lerJSON = (nome, padrao) => {
   try { return JSON.parse(localStorage.getItem(nome)) ?? padrao; } catch { return padrao; }
 };
 
-async function carregarProprias(chave) {
-  const { data, error } = await sb.rpc("carregar_perguntas", { chave });
+async function carregarProprias() {
+  const { data, error } = await sb.rpc("minhas_perguntas");
   if (error) throw error;
   const lista = Array.isArray(data) ? data : [];
   localStorage.setItem(CACHE_PROPRIAS, JSON.stringify(lista));
   return lista;
 }
 
-async function salvarProprias(chave, lista) {
-  const { error } = await sb.rpc("salvar_perguntas", { chave, perguntas: lista });
+async function salvarProprias(lista) {
+  const { error } = await sb.rpc("guardar_perguntas", { lista });
   if (error) throw error;
   localStorage.setItem(CACHE_PROPRIAS, JSON.stringify(lista));
+}
+
+// A sessão fica guardada no navegador: ela só digita a senha de novo se sair.
+const temSessao = async () => !!(await sb.auth.getSession()).data.session;
+
+async function sairDaConta() {
+  await sb.auth.signOut({ scope: "local" });
+  localStorage.removeItem(CACHE_PROPRIAS);
+  location.reload();
+}
+
+function telaLogin(titulo, aoEntrar, primeiroAcesso = false, erro = "") {
+  fundo("#4c1d95");
+  const email = el("input", { type: "email", name: "email", required: true, placeholder: "Seu e-mail", autocomplete: "username" });
+  const campoSenha = (name, placeholder) => el("input", { type: "password", name, required: true, maxLength: 72,
+    minLength: primeiroAcesso ? 8 : 1, placeholder, autocomplete: primeiroAcesso ? "new-password" : "current-password" });
+  const senha = campoSenha("senha", primeiroAcesso ? "Crie uma senha (8 ou mais)" : "Sua senha");
+  const repetir = primeiroAcesso && campoSenha("repetir", "Repita a senha");
+  const aviso = el("p", { class: "erro" }, erro);
+  const entrar = el("button", { type: "submit", class: "botao grande" }, primeiroAcesso ? "Criar senha e entrar" : "Entrar");
+  mostrar(recorte(titulo),
+    el("div", { class: "cartao" }, el("p", {}, primeiroAcesso
+      ? "Primeiro acesso: use o seu e-mail e invente uma senha. Anote e não conte para os alunos."
+      : "Área da professora. Os alunos entram pelo QR Code, sem senha.")),
+    aviso,
+    el("form", { class: "entrada", onsubmit: async (e) => {
+      e.preventDefault();
+      if (repetir && repetir.value !== senha.value) return (aviso.textContent = "As duas senhas estão diferentes.");
+      const dados = { email: email.value.trim(), password: senha.value };
+      entrar.disabled = true;
+      aviso.textContent = "";
+      try {
+        if (primeiroAcesso) {
+          const { error } = await sb.functions.invoke("criar-conta", { body: { email: dados.email, senha: dados.password } });
+          if (error) {
+            const corpo = await error.context?.json?.().catch(() => null);
+            throw new Error(corpo?.erro || "Sem conexão com o servidor. Tente de novo.");
+          }
+        }
+        const { error } = await sb.auth.signInWithPassword(dados);
+        if (error) throw new Error(error.status === 400 ? "E-mail ou senha incorretos." : "Sem conexão com o servidor. Tente de novo.");
+        aoEntrar();
+      } catch (falha) {
+        aviso.textContent = falha.message;
+        entrar.disabled = false;
+      }
+    } }, email, senha, repetir, entrar),
+    botao(primeiroAcesso ? "Já tenho senha" : "Primeiro acesso: criar minha senha",
+      () => telaLogin(titulo, aoEntrar, !primeiroAcesso), { class: "botao claro" }));
 }

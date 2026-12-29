@@ -50,10 +50,12 @@ surpresa valendo o dobro, ranking entre as rodadas, pódio e prêmios no fim.
 
 ## Perguntas da professora
 
-Na tela inicial, clique em **Minhas perguntas**. Na primeira vez, escolha uma palavra-chave
-(6 letras ou mais) e anote: ela guarda as perguntas na internet, para usar a mesma lista em
-qualquer computador. Não há como recuperar uma palavra-chave esquecida, e quem souber dela
-consegue ver e mudar as perguntas.
+O telão e a tela **Minhas perguntas** pedem e-mail e senha. Os alunos não precisam de conta.
+No primeiro acesso, clique em **Primeiro acesso: criar minha senha** e use o e-mail liberado.
+As perguntas ficam na conta, então valem em qualquer computador.
+
+Para liberar outro e-mail, inclua-o na tabela `professoras` do Supabase. Esqueceu a senha: apague o
+usuário em *Authentication* no Supabase e crie a senha de novo (isso apaga as perguntas dele).
 
 Dá para criar qualquer tipo de rodada, dentro de um assunto que já existe ou de um assunto novo.
 As perguntas criadas têm prioridade sempre que o assunto delas for escolhido. Se houver mais do que
