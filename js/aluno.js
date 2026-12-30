@@ -134,7 +134,7 @@ function desenhar() {
   const e = estado;
   const eu = dados();
   const respondeu = !!local.envio || e.ok.includes(id);
-  const removidos = e.r?.itens?.filter((x) => x.x).length;
+  const removidos = e.r?.itens?.filter((x) => x.x).length ?? e.r?.anulados?.length;
   const naSala = e.fase === "sala" ? [eu.nome, eu.avatar, local.editando].join() : "";
 
   let aviso = $("#pausa");
@@ -369,7 +369,7 @@ function telaResultado(e, eu) {
   let titulo;
   if (r.t === "frase" || r.t === "desenho") {
     const meu = r.votos?.find((v) => v[0] === id);
-    titulo = !meu ? "Você não enviou desta vez" : meu[1] ? `Você recebeu ${plural(meu[1], "voto", "votos")}! 🎉` : "Dessa vez não veio voto";
+    titulo = r.anulados?.includes(id) ? "A professora anulou o seu envio" : !meu ? "Você não enviou desta vez" : meu[1] ? `Você recebeu ${plural(meu[1], "voto", "votos")}! 🎉` : "Dessa vez não veio voto";
   } else if (r.t === "x1") {
     if (r.duelo.includes(id)) titulo = r.vencedor === id ? "👑 Você venceu o X1!" : r.vencedor ? "O X1 não foi seu dessa vez" : "X1 empatado!";
     else titulo = eu.ganho >= 300 ? "🔮 Acertou a aposta!" : "A aposta não veio…";

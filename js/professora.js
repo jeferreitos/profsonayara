@@ -89,6 +89,7 @@ function rodadaPublica() {
   if (J.fase === "resultado") {
     Object.assign(p, { resposta: J.resumo.resposta, vencedor: J.resumo.vencedor, dano: J.resumo.dano, venceu: J.resumo.venceu });
     if (r.t === "frase" || r.t === "desenho") p.votos = J.itens.filter((it) => !it.removido).map((it) => [it.autor, it.votos]);
+    if (r.t === "frase" || r.t === "desenho") p.anulados = J.itens.filter((it) => it.anulado).map((it) => it.autor);
   }
   return p;
 }
@@ -301,7 +302,8 @@ function apurarVotos() {
     const meu = validos.find((it) => it.autor === p.id);
     p.ganho = 0;
     if (meu) {
-      p.ganho = 200 + 150 * meu.votos + (topo && meu.votos === topo ? 300 : 0);
+      meu.pontos = 200 + 150 * meu.votos + (topo && meu.votos === topo ? 300 : 0);
+      p.ganho = meu.pontos;
       if (r.t === "frase") p.votosFrase += meu.votos;
       else p.votosDesenho += meu.votos;
     }
@@ -635,7 +637,7 @@ const paginas = (r) => Math.max(1, Math.ceil(J.itens.filter((it) => !it.removido
 function galeria(r, revelar) {
   const cartoes = J.itens.map((it, k) => ({ it, k })).filter((x) => !x.it.removido);
   if (revelar) cartoes.sort((a, b) => b.it.votos - a.it.votos);
-  if (!cartoes.length) return el("p", { class: "grande-texto" }, "Ninguém enviou desta vez. 😅");
+  if (!cartoes.length) return el("p", { class: "grande-texto" }, J.itens.length ? "Nada valeu desta vez. 😅" : "Ninguém enviou desta vez. 😅");
   const total = paginas(r);
   J.pagina = limitar(J.pagina, 0, total - 1);
   const nesta = cartoes.slice(J.pagina * POR_PAGINA[r.t], (J.pagina + 1) * POR_PAGINA[r.t]);
@@ -648,7 +650,7 @@ function galeria(r, revelar) {
       const autor = revelar && it.votos > 0 && jogador(it.autor);
       return el("figure", { class: `cartao ${revelar && it.votos && it.votos === J.resumo.topo ? "campeao" : ""}` },
         el("b", { class: "num" }, k + 1),
-        !revelar && el("button", { type: "button", class: "tirar", title: "Remover (não aparece mais)", onclick: () => tirarItem(k) }, "✖"),
+        el("button", { type: "button", class: "tirar", title: revelar ? "Anular (tira os pontos)" : "Remover (não aparece mais)", onclick: () => tirarItem(k) }, "✖"),
         r.t === "frase" ? el("p", {}, it.texto) : el("div", { class: "desenho", svg: desenhoSVG(it.desenho) }),
         revelar && it.votos > 0 && el("figcaption", {}, el("strong", {}, `★ ${it.votos}`),
           autor && el("span", { class: "autor" }, bicho(autor.avatar), autor.nome)));
@@ -666,9 +668,24 @@ function virarPagina(r, revelar, passo) {
   ajustar();
 }
 
+// Na votação, só tira da disputa. No resultado, também desfaz os pontos que o trabalho rendeu.
 function tirarItem(k) {
-  J.itens[k].removido = true;
-  for (const [id, { v }] of J.respostas) if (v === k) J.respostas.delete(id);
+  const item = J.itens[k];
+  if (J.fase === "resultado") {
+    const nome = rodada().t === "frase" ? "esta frase" : "este desenho";
+    if (!confirm(`Anular ${nome}? Quem enviou perde os pontos.`)) return;
+    const p = jogador(item.autor);
+    if (p) {
+      p.pontos -= item.pontos;
+      p.ganho -= item.pontos;
+      p[rodada().t === "frase" ? "votosFrase" : "votosDesenho"] -= item.votos;
+    }
+    item.removido = item.anulado = true;
+    salvar();
+  } else {
+    item.removido = true;
+    for (const [id, { v }] of J.respostas) if (v === k) J.respostas.delete(id);
+  }
   desenhar();
   transmitir(true);
 }
@@ -899,7 +916,8 @@ function telaResultado() {
   fundo(MODOS[r.t].cor);
   let corpo;
   if (r.t === "frase" || r.t === "desenho") {
-    corpo = [enunciado(r.p, r.t === "frase" ? "As frases da turma" : "Os desenhos da turma"), galeria(r, true), r.t === "desenho" && porque(r.dica)];
+    corpo = [enunciado(r.p, r.t === "frase" ? "As frases da turma" : "Os desenhos da turma"), galeria(r, true), r.t === "desenho" && porque(r.dica),
+      J.itens.some((it) => !it.removido) && el("p", {}, "Fugiu do pedido? Toque no ✖ para anular os pontos.")];
   } else if (r.t === "x1") corpo = resultadoX1(q);
   else if (r.t === "chefao") corpo = resultadoChefe(r, q);
   else {
