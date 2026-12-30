@@ -68,7 +68,7 @@ const MODOS = {
   raiox:   { nome: "Raio-X", icone: "🔬", cor: "#1d4ed8", tempo: 35, regra: "Toque nas palavras que a pergunta pede." },
   monta:   { nome: "Monta a Frase", icone: "🧩", cor: "#166534", tempo: 45, regra: "Toque nos blocos na ordem certa." },
   digita:  { nome: "Digita Aí", icone: "✏️", cor: "#9d174d", tempo: 40, regra: "Escreva a resposta. Aqui o corretor não salva ninguém!" },
-  frase:   { nome: "Frase Lendária", icone: "✨", cor: "#86198f", tempo: 90, regra: "Invente a melhor frase. Depois a turma vota!" },
+  frase:   { nome: "Frase Lendária", icone: "✨", cor: "#86198f", tempo: 90, regra: "Monte a frase mais divertida com os blocos. Só vale a que atende ao pedido!" },
   desenho: { nome: "Ao Pé da Letra", icone: "🎨", cor: "#a16207", tempo: 90, regra: "Desenhe sem escrever nada. Depois a turma vota!" },
   x1:      { nome: "X1", icone: "⚔️", cor: "#b91c1c", tempo: 25, regra: "Duas pessoas duelam. O resto da turma aposta!" },
   chefao:  { nome: "Chefão", icone: "👾", cor: "#1e1b4b", tempo: 20, regra: "A turma inteira contra o Borrão. Cada acerto tira vida dele!" },
@@ -149,6 +149,14 @@ function desenhoSVG(tracos) {
     return `<polyline points="${pts.join(" ")}" stroke="${TINTAS[cor]}" stroke-width="${ESPESSURAS[esp]}"/>`;
   }).join("");
   return `<svg viewBox="0 0 1000 1000" fill="none" stroke-linecap="round" stroke-linejoin="round">${linhas}</svg>`;
+}
+
+// Frase Lendária: cada parte é uma lista de blocos, e "*" marca o que não atende ao pedido.
+const semMarca = (bloco) => bloco.replace(/^\*/, "");
+const valeBloco = (bloco) => !bloco.startsWith("*");
+function montarFrase(partes, escolha) {
+  const texto = escolha.map((i, k) => semMarca(partes[k][i])).join(" ");
+  return /[.!?…”]$/.test(texto) ? texto : `${texto}.`;
 }
 
 // ---------- Perguntas e login da professora ----------

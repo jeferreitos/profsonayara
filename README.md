@@ -40,7 +40,7 @@ Se a página do telão fechar ou recarregar sem querer, abra de novo e clique em
 | 🔬 Raio-X | toca nas palavras pedidas (sujeito, objeto, advérbio…) |
 | 🧩 Monta a Frase | põe os blocos na ordem |
 | ✏️ Digita Aí | escreve a resposta, sem corretor |
-| ✨ Frase Lendária | inventa uma frase e a turma vota |
+| ✨ Frase Lendária | monta uma frase com blocos; o jogo confere, e a turma vota nas certas |
 | 🎨 Ao Pé da Letra | desenha uma expressão sem escrever e a turma vota |
 | ⚔️ X1 | duas pessoas duelam e o resto aposta em quem vence |
 | 👾 Chefão | no final, a turma toda se junta contra o Borrão |

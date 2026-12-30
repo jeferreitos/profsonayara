@@ -32,8 +32,8 @@ DESAFIOS["Vírgula e conjunções na coordenação"] = {
     ["Reescreva com vírgula: Adoro pizza mas hoje quero salada.", "adoro pizza, mas hoje quero salada", "Vírgula antes de “mas”."],
   ],
   frase: [
-    "Escreva uma frase em que a vírgula salva alguém (como em “Vamos comer, vovó!”).",
-    "Escreva um recado bem dramático com um vocativo e duas vírgulas.",
+    ["Use a vírgula para salvar alguém.", ["Vamos comer,|Vamos fritar,|Vamos assar,|*Vamos comer|*Vamos fritar|*Vamos assar", "vovó!|professor!|Juvenal!"], "O chamamento (vocativo) é separado por vírgula."],
+    ["Monte um recado dramático com as duas vírgulas no lugar.", ["Mãe,|Professora,|Querido diretor,|*Mãe|*Professora|*Querido diretor", "por favor,|pelo amor de Deus,|com todo o respeito,|*por favor|*com todo o respeito", "devolva meu celular!|cancele a segunda-feira!|salve-me do brócolis!"], "Vocativo e expressões intercaladas ficam entre vírgulas."],
   ],
 };
 
@@ -69,8 +69,8 @@ DESAFIOS["Ortoépia e prosódia"] = {
     ["Escreva do jeito certo: previlégio", "privilégio", "Começa com “pri”."],
   ],
   frase: [
-    "Use “recorde”, “rubrica” ou “gratuito” em uma notícia engraçada.",
-    "Invente um trava-língua curto.",
+    ["Monte a notícia sem escorregar na sílaba tônica.", ["Galinha bate recorde|Capivara bate recorde|*Galinha bate récorde|*Capivara bate récorde", "ao fazer sua rubrica|ao ganhar lanche gratuito|*ao fazer sua rúbrica|*ao ganhar lanche gratuíto", "no festival ibero-americano.|no torneio ibero-americano.|*no festival íbero-americano.|*no torneio íbero-americano."], "Diz-se reCORde, ruBRIca, graTUIto e iBEro."],
+    ["Monte um trava-língua: as três partes precisam repetir o som de P.", ["O pato|O padre|O pirata|*O sapo|*O gato", "pintou|pediu|pegou|*comeu|*sentou", "a pipa preta.|o prato de prata.|a panela de pipoca.|*a bola amarela.|*o sino dourado."], "O trava-língua repete sons parecidos."],
   ],
 };
 
@@ -106,8 +106,8 @@ DESAFIOS["Antônimos"] = {
     ["Escreva o antônimo de “permitir”.", "proibir|impedir|vetar|negar", "Várias palavras servem."],
   ],
   frase: [
-    "Escreva um slogan usando um par de antônimos.",
-    "Descreva o fim de semana ideal usando dois antônimos.",
+    ["Monte um slogan que use um par de antônimos.", ["Na nossa loja,|No nosso salão,|Com a nossa mágica,", "o caro fica barato|o velho vira novo|o triste fica alegre|*o caro fica custoso|*o velho vira idoso|*o triste fica chateado", "num piscar de olhos.|ou seu dinheiro de volta.|até no feriado."], "Antônimos têm sentidos opostos; sinônimos têm sentidos parecidos."],
+    ["Descreva o fim de semana ideal usando dois antônimos.", ["No sábado, quero|No domingo, quero|No feriado, quero", "dormir cedo e acordar tarde|rir muito e chorar pouco|sair de dia e voltar de noite|*dormir cedo e deitar logo|*rir muito e gargalhar bastante|*comer doce e provar açúcar", "com a galera.|sem nenhum dever de casa.|na praia."], "Cedo × tarde, muito × pouco, dia × noite."],
   ],
 };
 
@@ -141,8 +141,8 @@ DESAFIOS["Determinantes do substantivo"] = {
     ["Toque em tudo que acompanha o substantivo “festa”.", "[Uma] festa [incrível] começou.", "Artigo e adjetivo."],
   ],
   frase: [
-    "Descreva um mico histórico usando um artigo, um numeral e um pronome.",
-    "Apresente o seu pet (ou o pet dos sonhos) usando uma locução adjetiva.",
+    ["Monte um mico histórico: o começo precisa ter artigo, pronome e numeral.", ["Os meus dois|Os seus três|Os nossos cinco|*Os meus|*Dois|*Os vários", "cachorros|primos|vizinhos", "escorregaram na frente de todos.|cantaram no microfone ligado.|apareceram de pijama na escola."], "Os (artigo) meus (pronome) dois (numeral)."],
+    ["Apresente o pet dos sonhos usando uma locução adjetiva.", ["Meu pet é um dragão|Meu pet é um hamster|Meu pet é um jacaré", "de pelúcia|de óculos|com asas|*peludo|*dorminhoco|*gigante", "que ronca alto.|que adora funk.|que come meias."], "Locução adjetiva = preposição + palavra: de óculos, com asas."],
   ],
 };
 
@@ -179,8 +179,8 @@ DESAFIOS["Acentuação nos hiatos"] = {
     ["Acentue se precisar: heroina (a mulher)", "heroína", "He-ro-í-na."],
   ],
   frase: [
-    "Crie o título de um filme de terror com “baú”, “país” ou “juíza”.",
-    "Faça uma propaganda maluca usando a palavra “saúde”.",
+    ["Monte o título de um filme de terror acentuando certo.", ["O baú|O país|A juíza|*O bau|*O pais|*A juiza", "do ruído sinistro|da saúva gigante|do balaústre maldito|*do ruido sinistro|*da sauva gigante|*do balaustre maldito", "contra-ataca.|invade a escola.|volta em 3D."], "I e U tônicos, sozinhos na sílaba do hiato, levam acento: ba-ú, pa-ís, ju-í-za."],
+    ["Monte a propaganda maluca acentuando certo.", ["Vitamina de jiló|Xarope de alho|Pastel de brócolis", "é pura saúde,|faz bem à saúde,|*é pura saude,|*faz bem à saude,", "diz a juíza.|garante o país inteiro.|sem nenhum prejuízo.|*diz a juiza.|*garante o pais inteiro.|*sem nenhum prejuizo."], "Sa-ú-de, ju-í-za, pa-ís, pre-ju-í-zo."],
   ],
 };
 
@@ -214,8 +214,8 @@ DESAFIOS["Advérbio"] = {
     ["Forme o advérbio com “-mente”: cortês → ___", "cortesmente", "O acento some."],
   ],
   frase: [
-    "Descreva como um gato acorda usando pelo menos dois advérbios.",
-    "Narre o último minuto antes do recreio usando advérbios.",
+    ["Descreva o gato acordando, com dois advérbios.", ["O gato acorda|Meu gato se levanta|A gata da vizinha desperta", "lentamente|furiosamente|calmamente|*preguiçoso|*amarelo|*faminto", "bem ali.|muito tarde.|quase sempre.|*peludo.|*bigodudo.|*barrigudo."], "O advérbio modifica o verbo: como, quando, onde, quanto."],
+    ["Narre o último minuto antes do recreio usando advérbios.", ["De repente,|Finalmente,|Subitamente,", "a turma olhou|o Zé encarou|a sala inteira vigiou", "fixamente o relógio.|ansiosamente a porta.|atentamente o lanche.|*o relógio quebrado.|*a porta azul.|*o lanche frio."], "Palavras como “fixamente” e “ansiosamente” dizem como a ação aconteceu."],
   ],
 };
 
@@ -252,7 +252,7 @@ DESAFIOS["Ditongos abertos e acentos diferenciais"] = {
     ["Complete (passado de poder): “Ontem ele não ___ ir.”", "pôde", "Com acento!"],
   ],
   frase: [
-    "Invente alguém com superpoderes e uma ideia muito estranha.",
-    "Escreva o anúncio de um museu usando “troféu” e “papéis”.",
+    ["Monte o herói e sua ideia estranha com a acentuação certa.", ["O herói|O androide|*O heroi|*O andróide", "teve a ideia de|*teve a idéia de", "domar uma jiboia.|lamber o céu.|vender chapéu para peixes.|*domar uma jibóia.|*lamber o ceu.|*vender chapeu para peixes."], "Éi e ói perdem o acento nas paroxítonas (ideia, jiboia); oxítonas mantêm (herói, chapéu)."],
+    ["Monte o anúncio do museu com a acentuação certa.", ["No museu você vê|Venha ao museu e admire", "o troféu|o chapéu|*o trofeu|*o chapeu", "e os papéis|e os anéis|*e os papeis|*e os aneis", "do herói da meleca.|da plateia dorminhoca.|*do heroi da meleca.|*da platéia dorminhoca."], "Troféu, papéis e herói têm acento; plateia não."],
   ],
 };

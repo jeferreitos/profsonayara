@@ -5,7 +5,7 @@
 //   rx:    [pedido, frase com a resposta entre [colchetes], dica]  (Raio-X)
 //   monta: [pedido, "bloco|bloco|bloco" na ordem certa, dica]
 //   dig:   [pergunta, "resposta|outra aceita", dica]
-//   frase: tema para a turma inventar frases
+//   frase: [pedido, [opções "a|b|*errada" de cada parte], dica]   (monta com blocos)
 const DESAFIOS = {};
 
 DESAFIOS["Emprego do hífen"] = {
@@ -45,8 +45,8 @@ DESAFIOS["Emprego do hífen"] = {
     ["Junte: semi + aberto", "semiaberto", "Vogais diferentes: junta."],
   ],
   frase: [
-    "Invente uma fofoca da escola usando pelo menos uma palavra com hífen.",
-    "Apresente um super-herói ou uma super-heroína em uma frase (olho no hífen!).",
+    ["Monte uma fofoca da escola sem errar o hífen.", ["O vice-diretor|O ex-aluno mais famoso|O porteiro recém-chegado|*O vice diretor|*O ex aluno mais famoso|*O porteiro recém chegado", "escondeu um guarda-chuva|perdeu um guarda-roupa|vendeu um arco-íris|*escondeu um guarda chuva|*perdeu um guarda roupa|*vendeu um arco íris", "no micro-ondas.|na segunda-feira.|depois do pôr do sol.|*no microondas.|*na segunda feira.|*depois do pôr-do-sol."], "Vice-, ex- e recém- pedem hífen. “Micro-ondas” tem hífen; “pôr do sol” não."],
+    ["Apresente o super-herói da turma sem errar o hífen.", ["O Super-Homem da merenda|O anti-herói do recreio|O super-herói da chamada|*O Super Homem da merenda|*O antiherói do recreio|*O superherói da chamada", "derrota o beija-flor mutante|enfrenta o bem-te-vi gigante|usa um para-raios mágico|*derrota o beija flor mutante|*enfrenta o bem te vi gigante|*usa um pára-raios mágico", "com sua autoescola voadora.|com uma minissaia blindada.|com um ultrassom poderoso.|*com sua auto-escola voadora.|*com uma mini-saia blindada.|*com um ultra-som poderoso."], "Antes de H há hífen (super-herói). “Autoescola”, “minissaia” e “ultrassom” são escritas juntas."],
   ],
 };
 
@@ -81,8 +81,8 @@ DESAFIOS["Sujeito, predicado e objetos"] = {
     ["Ordem: sujeito → verbo → objeto indireto", "nós|precisamos|de férias urgentes", "“De férias” completa o verbo com preposição."],
   ],
   frase: [
-    "Escreva a manchete mais absurda do mundo com um sujeito composto.",
-    "Crie uma frase com sujeito, verbo, objeto direto e objeto indireto. Quanto mais maluca, melhor!",
+    ["Monte a manchete mais absurda do mundo com um sujeito composto.", ["O elefante e o prefeito|A diretora e um pombo|Três ETs e minha avó|Um jacaré e o carteiro|*O elefante|*Os jacarés do prefeito|*A diretora da escola|*Nós", "caíram na lama|abriram uma pizzaria|dançaram funk|sumiram misteriosamente|*caiu na lama|*abriu uma pizzaria", "durante a missa.|na hora da prova.|em pleno Carnaval.|no telhado da escola."], "Sujeito composto tem dois ou mais núcleos, e o verbo vai para o plural."],
+    ["Monte uma frase maluca com sujeito, verbo, objeto direto e objeto indireto.", ["O pinguim|Minha tia|Um astronauta", "entregou|emprestou|ofereceu|*tropeçou|*dormiu", "uma melancia|um dinossauro|a dentadura", "ao diretor.|para o papagaio.|à professora.|*no diretor.|*com o papagaio.|*sem os óculos."], "Entregou o quê? (objeto direto) A quem? (objeto indireto)."],
   ],
 };
 
@@ -114,8 +114,8 @@ DESAFIOS["Predicado verbo-nominal e predicativo do objeto"] = {
     ["Ordem: sujeito → verbo → objeto → predicativo do objeto", "a turma|achou|a prova|muito fácil", "“Muito fácil” qualifica a prova."],
   ],
   frase: [
-    "Conte como alguém chegou à escola usando predicado verbo-nominal. Ex.: “O diretor entrou sorridente e fantasiado de abacaxi.”",
-    "Dê um título a alguém (ou a algo) usando predicativo do objeto. Ex.: “A turma elegeu o ventilador o herói do verão.”",
+    ["Conte como alguém chegou à escola usando predicado verbo-nominal.", ["O diretor|O porteiro|O monitor", "chegou|entrou|apareceu|*estava|*parecia|*ficou", "sorridente e fantasiado de abacaxi.|descalço e assustado.|furioso e com um pato no colo.|*de bicicleta.|*às sete horas.|*pelo portão dos fundos."], "Verbo-nominal = uma ação (chegou) + um estado do sujeito (sorridente)."],
+    ["Dê um título a algo usando predicativo do objeto.", ["A turma elegeu|O diretor nomeou|A cantina declarou", "o ventilador|o pombo do pátio|o apagador", "herói do verão.|presidente da escola.|patrimônio da humanidade.|*ontem à tarde.|*na sala de aula.|*com muito barulho."], "O predicativo do objeto dá um título ou uma qualidade ao objeto."],
   ],
 };
 
@@ -153,8 +153,8 @@ DESAFIOS["Vozes verbais"] = {
     ["Passiva sintética: “Carros são vendidos.” → ___ carros.", "vendem-se", "O verbo concorda com “carros”."],
   ],
   frase: [
-    "Conte um mico usando a voz passiva. Ex.: “Meu lanche foi sequestrado por um pombo.”",
-    "Escreva um anúncio bizarro com “vende-se” ou “alugam-se”.",
+    ["Conte um mico usando a voz passiva.", ["Meu lanche|Meu caderno|Meu tênis", "foi sequestrado|foi devorado|foi escondido|*sequestrou|*devorou|*sumiu", "por um pombo.|pelo cachorro do vizinho.|por três alunos do 9º ano."], "Na voz passiva, o sujeito sofre a ação: foi + particípio."],
+    ["Monte um anúncio bizarro com o verbo concordando certo.", ["Vende-se|Aluga-se|Troca-se|*Vendem-se|*Alugam-se|*Trocam-se", "um dragão usado|uma cueca da sorte|um fantasma educado", "com nota fiscal.|por três coxinhas.|só para quem tem coragem."], "Na voz passiva sintética, o verbo concorda com o que se vende: um dragão → vende-se."],
   ],
 };
 
@@ -189,8 +189,8 @@ DESAFIOS["Orações coordenadas"] = {
     ["Complete com uma explicativa: “Corra, ___ o filme já começou.”", "que|porque|pois", "Explica por que correr."],
   ],
   frase: [
-    "Invente a desculpa mais criativa para não ter feito o dever usando “mas” ou “porém”.",
-    "Escreva uma frase de trailer de filme com “ou… ou”.",
+    ["Monte a desculpa para não ter feito o dever usando uma conjunção adversativa.", ["Eu fiz o dever,|Eu ia estudar,|Terminei tudo,", "mas|porém|contudo|*porque|*portanto|*logo", "meu cachorro comeu o caderno.|um disco voador levou a mochila.|o Wi-Fi fugiu de casa."], "Adversativas indicam oposição: mas, porém, contudo."],
+    ["Monte uma chamada de filme com orações coordenadas alternativas.", ["Ou ele vence o monstro,|Ou ela salva a cidade,|Ou a turma entrega o trabalho,|*Ele vence o monstro,|*Quando ela salva a cidade,|*Se a turma entrega o trabalho,", "ou o mundo acaba.|ou a Terra vira pudim.|ou ninguém terá recreio.|*e o mundo acaba.|*porque a Terra vira pudim.|*mas ninguém terá recreio."], "Alternativas apresentam escolhas: ou… ou."],
   ],
 };
 
@@ -225,8 +225,8 @@ DESAFIOS["Orações subordinadas substantivas"] = {
     ["Complete (preposição + conjunção): “Tenho certeza ___ você consegue.”", "de que", "Certeza DE algo."],
   ],
   frase: [
-    "Complete de um jeito épico: “Meu maior sonho é que…”",
-    "Escreva o pedido mais absurdo para a escola começando com “Exigimos que…”.",
+    ["Complete o sonho com uma oração subordinada substantiva.", ["Meu maior sonho é|Meu único desejo é|Meu plano secreto é", "que a prova se corrija sozinha.|que chova brigadeiro.|que o recreio dure três horas.|*quando chove brigadeiro.|*porque o recreio é curto.|*uma prova bem fácil."], "Depois do verbo “ser”, a oração iniciada por “que” é substantiva predicativa."],
+    ["Monte o pedido mais absurdo para a escola com o verbo no modo certo.", ["Exigimos que|*Exigimos quando|*Exigimos porque", "a cantina|a diretoria|a professora", "sirva pizza todo dia.|instale uma piscina.|adote uma capivara.|*serve pizza todo dia.|*instala uma piscina.|*adotará uma capivara."], "“Exigimos que…” pede o verbo no subjuntivo: sirva, instale, adote."],
   ],
 };
 
@@ -255,7 +255,7 @@ DESAFIOS["Estrutura e formação das palavras"] = {
     ["Junte por aglutinação: perna + alta → ___", "pernalta", "Um “a” se perde."],
   ],
   frase: [
-    "Invente uma palavra nova com prefixo ou sufixo e diga o que ela significa.",
-    "Crie o nome de uma banda juntando duas palavras.",
+    ["Monte o dicionário maluco: só vale palavra inventada com prefixo.", ["“Desdormir”|“Antiprova”|“Supersoneca”|*“Dormideira”|*“Provona”|*“Sonequinha”", "é a arte de|é o esporte de|é o talento de", "acordar no meio da aula.|fugir de pombos.|comer escondido."], "O prefixo vem antes do radical: des-, anti-, super-."],
+    ["Monte o cartaz do show: o nome da banda precisa ser formado por composição.", ["Os Guarda-Chuvas|Os Quebra-Nozes|Os Passatempos|*Os Pedreiros|*Os Desleais|*Os Sapateiros", "tocam hoje|estreiam amanhã|dão vexame sexta", "na cantina.|em cima da quadra.|na sala dos professores."], "Composição junta duas palavras; derivação usa prefixo ou sufixo."],
   ],
 };

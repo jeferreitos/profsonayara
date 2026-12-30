@@ -22,8 +22,8 @@ DESAFIOS["Tipos de sujeito, oração sem sujeito e predicativo"] = {
     ["Toque no verbo que deixa a oração sem sujeito.", "Na sala [há] trinta cadeiras.", "“Haver” = existir."],
   ],
   frase: [
-    "Escreva uma fofoca usando sujeito indeterminado (“Disseram que…”).",
-    "Descreva um dia muito estranho usando orações sem sujeito.",
+    ["Monte uma fofoca com sujeito indeterminado.", ["Disseram que|Falaram que|Andam dizendo que|*O porteiro disse que|*Nós dissemos que|*Ela falou que", "o diretor|a merendeira|o professor de Matemática", "dança balé escondido.|tem um jacaré em casa.|canta pagode no banheiro."], "Sujeito indeterminado: verbo na 3ª pessoa do plural sem dizer quem."],
+    ["Descreva um dia muito estranho só com orações sem sujeito.", ["Choveu muito,|Ventou demais,|Nevou na quadra,|*O céu desabou,|*O vento soprou,|*A neve caiu,", "fez um calor de rachar|havia pombos no teto|*fizeram um calor de rachar|*haviam pombos no teto|*os pombos invadiram o teto", "e já era meio-dia.|e anoiteceu cedo.|*e a noite chegou.|*e o relógio parou."], "Fenômenos da natureza, “haver” (existir) e “fazer” (tempo) não têm sujeito."],
   ],
 };
 
@@ -60,8 +60,8 @@ DESAFIOS["Plural de ter, vir, ver, crer, ler e dar"] = {
     ["Ele contém → Eles ___", "contêm", "Derivado de “ter”."],
   ],
   frase: [
-    "Conte o que os ETs veem quando vêm à Terra.",
-    "Escreva um boato em que “eles têm” um segredo.",
+    ["Conte o que os ETs encontram na Terra.", ["Quando os ETs vêm à Terra,|*Quando os ETs veem à Terra,|*Quando os ETs vem à Terra,", "eles veem|*eles vêem|*eles vêm", "gente tomando sol de meia.|pombos mandando no mundo.|fila para comprar coxinha."], "Vir: eles vêm. Ver: eles veem (sem acento)."],
+    ["Espalhe um boato escrevendo os verbos certos.", ["Dizem que eles têm|*Dizem que eles tem|*Dizem que eles têem", "um porão cheio de gelatina|um sósia do diretor|um mapa do tesouro", "e creem que ninguém sabe.|e leem tudo sobre isso.|*e crêem que ninguém sabe.|*e lêem tudo sobre isso."], "Eles têm (com acento); creem e leem (sem acento)."],
   ],
 };
 
@@ -90,8 +90,8 @@ DESAFIOS["Predicado e transitividade verbal"] = {
     ["Ordem: sujeito → verbo → objeto direto → objeto indireto", "o carteiro|entregou|a caixa|ao porteiro", "Entregar algo a alguém."],
   ],
   frase: [
-    "Escreva um minidrama usando “dar”, “emprestar” ou “contar” com os dois objetos.",
-    "Crie a frase mais curta e dramática possível com um verbo intransitivo.",
+    ["Monte um minidrama com um verbo que pede dois objetos.", ["O vampiro|A sogra|O palhaço", "deu|emprestou|mostrou|*chorou|*nasceu|*desmaiou", "a dentadura|o segredo|um abacaxi", "ao coveiro.|à noiva.|para o fantasma.|*chorando.|*no escuro.|*de repente."], "Verbo transitivo direto e indireto: deu algo a alguém."],
+    ["Monte a frase mais curta e dramática com um verbo intransitivo.", ["O dragão|Minha mãe|O Wi-Fi", "morreu.|chegou.|sumiu.|*fez.|*entregou.|*precisava."], "O verbo intransitivo não precisa de complemento."],
   ],
 };
 
@@ -123,8 +123,8 @@ DESAFIOS["Porque, porquê, por que e por quê"] = {
     ["Complete: “Ela foi embora e não disse ___.”", "por quê", "No fim da frase."],
   ],
   frase: [
-    "Faça a pergunta mais filosófica do universo com “por que” e responda com “porque”.",
-    "Escreva um diálogo relâmpago que termine em “por quê?”.",
+    ["Faça a pergunta mais filosófica do universo e responda.", ["Por que|*Porque|*Por quê", "o pombo anda balançando a cabeça?|a segunda-feira existe?|o pão cai com a manteiga para baixo?", "Porque sim,|Porque o universo quis,|*Por que sim,|*Porquê o universo quis,", "ora.|meu caro.|e pronto."], "Pergunta: por que. Resposta: porque."],
+    ["Monte o diálogo relâmpago que termina em pergunta.", ["— Hoje não tem recreio.|— O diretor virou sapo.|— A prova foi cancelada.", "— Mas|— Ué,", "por quê?|*por que?|*porque?|*porquê?"], "No fim da frase, antes da pontuação: por quê."],
   ],
 };
 
@@ -159,8 +159,8 @@ DESAFIOS["Concordância nominal"] = {
     ["Complete: “Seguem ___ os recibos.” (anexo)", "anexos", "Concorda com “recibos”."],
   ],
   frase: [
-    "Escreva o anúncio de uma loja esquisita usando “meia”, “anexo” ou “proibida”.",
-    "Descreva um look usando três adjetivos concordando direitinho.",
+    ["Monte o anúncio da loja esquisita com a concordância certa.", ["Vendemos meia melancia.|Vendemos meio jacaré.|*Vendemos meio melancia.|*Vendemos meia jacaré.", "Segue anexa a foto.|Segue anexo o boleto.|*Segue anexo a foto.|*Segue anexa o boleto.", "É proibida a entrada de pombos.|É proibido entrada de unicórnios.|*É proibido a entrada de pombos.|*É proibida entrada de unicórnios."], "Meio e anexo concordam com o nome; “é proibida” só quando há artigo."],
+    ["Descreva um look com os adjetivos concordando.", ["Hoje vesti uma calça rasgada,|Hoje vesti uma blusa amarela,|*Hoje vesti uma calça rasgado,|*Hoje vesti uma blusa amarelo,", "um chapéu torto|um casaco felpudo|*um chapéu torta|*um casaco felpuda", "e meias coloridas.|e botas enormes.|*e meias coloridos.|*e botas enorme."], "O adjetivo concorda em gênero e número com o substantivo."],
   ],
 };
 
@@ -195,8 +195,8 @@ DESAFIOS["Concordância verbal"] = {
     ["Complete com “ser”: “Tu e eu ___ amigos.”", "somos", "Tu + eu = nós."],
   ],
   frase: [
-    "Narre o final de um jogo de futebol usando “havia” e “faz”.",
-    "Escreva uma manchete em que “nós” salvamos o mundo.",
+    ["Narre o final do jogo usando “haver” e “fazer” certos.", ["Havia dez mil pessoas|Havia três cachorros no campo|*Haviam dez mil pessoas|*Haviam três cachorros no campo", "e fazia duas horas|e já fazia cem minutos|*e faziam duas horas|*e já faziam cem minutos", "que o goleiro cochilava.|que a bola tinha sumido.|que o juiz procurava o apito."], "Haver (existir) e fazer (tempo) ficam no singular."],
+    ["Monte a manchete em que o verbo concorda com “nós”.", ["Nós|Eu e minha avó|Tu e eu|*A gente|*Eles|*A turma", "salvamos|*salvaram|*salvou", "o mundo com um chinelo.|o planeta de uma coxinha gigante.|a escola do apagão."], "Nós, eu e ela, tu e eu → salvamos."],
   ],
 };
 
@@ -228,8 +228,8 @@ DESAFIOS["Há ou a"] = {
     ["Complete: “___ alguém aí?”", "há", "Existe."],
   ],
   frase: [
-    "Conte uma história usando “há” (passado) e “a” (futuro).",
-    "Escreva uma mensagem vinda do futuro usando “há” e “a”.",
+    ["Conte uma história com passado e futuro sem confundir “há” e “a”.", ["Há dois anos|Há um século|*A dois anos|*À um século", "virei astronauta,|adotei um dinossauro,|aprendi a voar,", "e daqui a um mês|e daqui a dez anos|*e daqui há um mês|*e daqui há dez anos", "serei rei.|vou morar na Lua.|abro uma pastelaria."], "Há = tempo que passou. A = tempo que vai chegar."],
+    ["Monte a mensagem vinda do futuro.", ["Aqui de 2099,|Direto do futuro,", "há robôs dando aula|há carros voadores|*a robôs dando aula|*à carros voadores", "há muitos anos,|há décadas,|*a muitos anos,|*à décadas,", "e você chega aqui daqui a pouco.|e a prova começa daqui a oitenta anos.|*e você chega aqui daqui há pouco.|*e a prova começa daqui há oitenta anos."], "Há = existe ou já passou. A = futuro."],
   ],
 };
 

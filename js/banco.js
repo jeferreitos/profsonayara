@@ -24,7 +24,7 @@ const LEITORES = {
   rx: ([p, frase, dica]) => ({ t: "raiox", p, ...lerMarcada(frase), dica }),
   monta: ([p, blocos, dica]) => ({ t: "monta", p, blocos: blocos.split("|"), dica }),
   dig: ([p, respostas, dica]) => ({ t: "digita", p, respostas: respostas.split("|"), dica }),
-  frase: (p) => ({ t: "frase", p }),
+  frase: ([p, partes, dica]) => ({ t: "frase", p, partes: partes.map((x) => x.split("|")), dica }),
 };
 
 // Confere uma pergunta criada no editor antes de usá-la.
@@ -40,7 +40,8 @@ function itemValido(q) {
     case "raiox": return lista(q.palavras, 2) && Array.isArray(q.certas) && q.certas.length > 0 && q.certas.every((i) => indice(i, q.palavras));
     case "monta": return lista(q.blocos, 2);
     case "digita": return lista(q.respostas, 1);
-    case "frase":
+    case "frase": return Array.isArray(q.partes) && q.partes.length > 0 && q.partes.length <= 5 &&
+      q.partes.every((x) => lista(x, 2) && x.some(valeBloco)) && q.partes.flat().some((b) => !valeBloco(b));
     case "desenho": return true;
     default: return false;
   }
@@ -77,6 +78,7 @@ function preparar(q) {
     if (ordem.every((v, i) => v === i)) ordem = ordem.reverse();
     return { ...q, ordem };
   }
+  if (q.t === "frase") return { ...q, partes: q.partes.map((x) => embaralhar([...x])) };
   return q;
 }
 
@@ -143,7 +145,7 @@ function montarRoteiro(banco, assuntos, duracao, modos) {
     }
     if (t === "frase") {
       const q = pegar(assunto, ["frase"]);
-      return { t, assunto, p: q?.p || `Invente uma frase criativa sobre o assunto “${assunto}”.`, propria: q?.propria };
+      return q && { t, assunto, p: q.p, partes: preparar(q).partes, dica: q.dica, propria: q.propria };
     }
     const proprio = pilhas.get(assunto).find((q) => q.t === "desenho" && !usados.has(q));
     if (proprio) { usados.add(proprio); return { ...proprio, assunto }; }

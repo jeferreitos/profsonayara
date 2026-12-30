@@ -13,7 +13,7 @@ const J = {
   s: Math.floor(Math.random() * 1e6), // muda a cada etapa; respostas atrasadas são ignoradas
   codigo: null, rodadas: [], i: 0, passo: 0, entradas: 0,
   jogadores: new Map(), banidos: new Set(),
-  respostas: new Map(), itens: [], x1: null, chefe: null, resumo: null,
+  respostas: new Map(), itens: [], erradas: [], x1: null, chefe: null, resumo: null,
   prazo: 0, duracao: 0, comecou: 0, pausadoEm: null,
   premios: [], liderAnterior: null, pagina: 0, viradaEm: 0,
   proprias: lerJSON(CACHE_PROPRIAS, []),
@@ -84,12 +84,14 @@ function rodadaPublica() {
   if (q.t === "escolha") Object.assign(p, { op: q.op, tira: r.tira });
   if (q.t === "erro" || q.t === "raiox") p.palavras = q.palavras;
   if (q.t === "monta") p.blocos = q.ordem.map((i) => [i, q.blocos[i]]);
+  if (q.t === "frase") p.partes = q.partes.map((x) => x.map(semMarca));
   if (r.t === "x1") p.duelo = [J.x1.a, J.x1.b];
   if (J.fase === "votar") p.itens = J.itens.map((it) => ({ a: it.autor, texto: it.texto, x: it.removido ? 1 : 0 }));
   if (J.fase === "resultado") {
     Object.assign(p, { resposta: J.resumo.resposta, vencedor: J.resumo.vencedor, dano: J.resumo.dano, venceu: J.resumo.venceu });
     if (r.t === "frase" || r.t === "desenho") p.votos = J.itens.filter((it) => !it.removido).map((it) => [it.autor, it.votos]);
     if (r.t === "frase" || r.t === "desenho") p.anulados = J.itens.filter((it) => it.anulado).map((it) => it.autor);
+    if (r.t === "frase") Object.assign(p, { erradas: J.erradas, dica: r.dica });
   }
   return p;
 }
@@ -165,7 +167,8 @@ function validar(q, v) {
     case "monta": return Array.isArray(v) && v.length === q.blocos.length &&
       v.every((x) => indice(x, q.blocos.length)) && new Set(v).size === v.length ? v : undefined;
     case "digita": return texto(60);
-    case "frase": return texto(140);
+    case "frase": return Array.isArray(v) && v.length === q.partes.length &&
+      v.every((x, k) => indice(x, q.partes[k].length)) ? v : undefined;
     case "desenho": return desenhoValido(v) ? v : undefined;
   }
 }
@@ -382,7 +385,12 @@ function encerrarResposta() {
   if (r.t !== "x1") for (const p of J.jogadores.values()) if (!J.respostas.has(p.id)) p.faltas++;
   if (r.t === "frase" || r.t === "desenho") {
     const campo = r.t === "frase" ? "texto" : "desenho";
-    J.itens = embaralhar([...J.respostas].map(([autor, { v }]) => ({ autor, [campo]: v, votos: 0 })));
+    const envios = [...J.respostas];
+    // Frase que não atende ao pedido não entra na votação nem pontua.
+    const vale = ([, { v }]) => r.t !== "frase" || v.every((i, k) => valeBloco(r.partes[k][i]));
+    J.erradas = envios.filter((x) => !vale(x)).map(([autor]) => autor);
+    J.itens = embaralhar(envios.filter(vale).map(([autor, { v }]) =>
+      ({ autor, [campo]: r.t === "frase" ? montarFrase(r.partes, v) : v, votos: 0 })));
     if (J.itens.length < 2 || J.jogadores.size < 2) return apurarVotos();
     J.respostas.clear();
     Som.musica("sala");
@@ -637,7 +645,7 @@ const paginas = (r) => Math.max(1, Math.ceil(J.itens.filter((it) => !it.removido
 function galeria(r, revelar) {
   const cartoes = J.itens.map((it, k) => ({ it, k })).filter((x) => !x.it.removido);
   if (revelar) cartoes.sort((a, b) => b.it.votos - a.it.votos);
-  if (!cartoes.length) return el("p", { class: "grande-texto" }, J.itens.length ? "Nada valeu desta vez. 😅" : "Ninguém enviou desta vez. 😅");
+  if (!cartoes.length) return el("p", { class: "grande-texto" }, J.itens.length ? "Nada valeu desta vez. 😅" : r.t === "frase" && J.erradas.length ? "Nenhuma frase atendeu ao pedido. 😅" : "Ninguém enviou desta vez. 😅");
   const total = paginas(r);
   J.pagina = limitar(J.pagina, 0, total - 1);
   const nesta = cartoes.slice(J.pagina * POR_PAGINA[r.t], (J.pagina + 1) * POR_PAGINA[r.t]);
@@ -650,7 +658,7 @@ function galeria(r, revelar) {
       const autor = revelar && it.votos > 0 && jogador(it.autor);
       return el("figure", { class: `cartao ${revelar && it.votos && it.votos === J.resumo.topo ? "campeao" : ""}` },
         el("b", { class: "num" }, k + 1),
-        el("button", { type: "button", class: "tirar", title: revelar ? "Anular (tira os pontos)" : "Remover (não aparece mais)", onclick: () => tirarItem(k) }, "✖"),
+        r.t === "desenho" && el("button", { type: "button", class: "tirar", title: revelar ? "Anular (tira os pontos)" : "Remover (não aparece mais)", onclick: () => tirarItem(k) }, "✖"),
         r.t === "frase" ? el("p", {}, it.texto) : el("div", { class: "desenho", svg: desenhoSVG(it.desenho) }),
         revelar && it.votos > 0 && el("figcaption", {}, el("strong", {}, `★ ${it.votos}`),
           autor && el("span", { class: "autor" }, bicho(autor.avatar), autor.nome)));
@@ -698,7 +706,9 @@ function telaInicio() {
   const marcados = new Set(J.config.assuntos.filter((a) => banco.has(a)));
   const selecionados = () => [...banco.keys()].filter((a) => marcados.has(a));
   const salva = lerJSON(CHAVE_SALVA, null);
-  const recente = salva?.jogadores?.length && Date.now() - salva.em < 6 * 3600e3;
+  // Partida salva antes das frases em blocos não dá para continuar.
+  const recente = salva?.jogadores?.length && Date.now() - salva.em < 6 * 3600e3 &&
+    salva.rodadas.every((r) => r.t !== "frase" || r.partes);
 
   const resumo = el("p", { class: "resumo" });
   const abrir = botao("Abrir sala 🚀", () => abrirSala(banco, selecionados()), { class: "botao grande", "data-principal": "" });
@@ -827,7 +837,7 @@ function quadro(q) {
     case "raiox": return [enunciado(q.p, "Raio-X: toque nas palavras pelo celular"), el("div", { class: "cartao frase-grande" }, fichas(q.palavras))];
     case "monta": return [enunciado(q.p, "Monte a frase pelo celular"), el("div", { class: "blocos" }, q.ordem.map((i) => el("span", { class: "ficha" }, q.blocos[i])))];
     case "digita": return [enunciado(q.p, "Digite a resposta no celular")];
-    case "frase": return [enunciado(q.p, "Escreva no celular. Depois a turma vota!")];
+    case "frase": return [enunciado(q.p, "Monte no celular. Depois a turma vota!")];
     case "desenho": return [enunciado(q.p, "Desenhe no celular, sem escrever nenhuma palavra!")];
   }
 }
@@ -917,7 +927,9 @@ function telaResultado() {
   let corpo;
   if (r.t === "frase" || r.t === "desenho") {
     corpo = [enunciado(r.p, r.t === "frase" ? "As frases da turma" : "Os desenhos da turma"), galeria(r, true), r.t === "desenho" && porque(r.dica),
-      J.itens.some((it) => !it.removido) && el("p", {}, "Fugiu do pedido? Toque no ✖ para anular os pontos.")];
+      r.t === "desenho" && J.itens.some((it) => !it.removido) && el("p", {}, "Fugiu do pedido? Toque no ✖ para anular os pontos."),
+      r.t === "frase" && J.erradas.length > 0 && el("p", {}, J.erradas.length === 1 ? "1 frase não atendeu ao pedido." : `${J.erradas.length} frases não atenderam ao pedido.`),
+      r.t === "frase" && porque(r.dica)];
   } else if (r.t === "x1") corpo = resultadoX1(q);
   else if (r.t === "chefao") corpo = resultadoChefe(r, q);
   else {

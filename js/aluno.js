@@ -278,13 +278,23 @@ const TELAS_DE_RESPOSTA = {
       campo, el("button", { type: "submit", class: "botao grande", "data-enviar": "" }, "Enviar ✔"))];
   },
 
-  frase() {
-    const conta = el("small", {}, "0/140");
-    const campo = el("textarea", { id: "frase", maxLength: 140, rows: 4, placeholder: "Sua frase lendária…",
-      oninput: () => (conta.textContent = `${campo.value.length}/140`) });
-    const mandarTexto = () => campo.value.trim() && responder(campo.value.trim());
-    local.auto = mandarTexto;
-    return [campo, conta, botao("Enviar ✔", mandarTexto, { class: "botao grande", "data-enviar": "" })];
+  frase(r) {
+    const escolha = r.partes.map(() => null);
+    const completa = () => escolha.every((i) => i !== null);
+    const mandarFrase = () => completa() && responder([...escolha]);
+    const enviarBotao = botao("Enviar ✔", mandarFrase, { class: "botao grande", "data-enviar": "" });
+    const montagem = el("div", { class: "cartao montagem" });
+    const grupos = r.partes.map((blocos, k) => el("div", { class: "blocos parte" }, blocos.map((texto, i) =>
+      el("button", { type: "button", class: "ficha", "data-parte": k, onclick: () => { escolha[k] = i; pintar(); } }, texto))));
+    const pintar = () => {
+      const texto = escolha.map((i, k) => (i === null ? "____" : r.partes[k][i])).join(" ");
+      montagem.replaceChildren(el("span", {}, texto));
+      grupos.forEach((g, k) => [...g.children].forEach((ficha, i) => ficha.classList.toggle("marcada", escolha[k] === i)));
+      enviarBotao.disabled = !completa();
+    };
+    pintar();
+    local.auto = mandarFrase;
+    return [el("p", { class: "miudo" }, "Toque em um bloco de cada grupo."), montagem, ...grupos, enviarBotao];
   },
 
   desenho() {
@@ -369,7 +379,7 @@ function telaResultado(e, eu) {
   let titulo;
   if (r.t === "frase" || r.t === "desenho") {
     const meu = r.votos?.find((v) => v[0] === id);
-    titulo = r.anulados?.includes(id) ? "A professora anulou o seu envio" : !meu ? "Você não enviou desta vez" : meu[1] ? `Você recebeu ${plural(meu[1], "voto", "votos")}! 🎉` : "Dessa vez não veio voto";
+    titulo = r.erradas?.includes(id) ? "Sua frase não atendeu ao pedido 🙈" : r.anulados?.includes(id) ? "A professora anulou o seu envio" : !meu ? "Você não enviou desta vez" : meu[1] ? `Você recebeu ${plural(meu[1], "voto", "votos")}! 🎉` : "Dessa vez não veio voto";
   } else if (r.t === "x1") {
     if (r.duelo.includes(id)) titulo = r.vencedor === id ? "👑 Você venceu o X1!" : r.vencedor ? "O X1 não foi seu dessa vez" : "X1 empatado!";
     else titulo = eu.ganho >= 300 ? "🔮 Acertou a aposta!" : "A aposta não veio…";
@@ -382,6 +392,7 @@ function telaResultado(e, eu) {
   mostrar(espera(bicho(eu.avatar, `gigante ${eu.ganho ? "pula" : ""}`), el("h2", {}, titulo),
     el("div", { class: `ganho-grande ${eu.ganho ? "" : "zero"}` }, `+${numero(eu.ganho)}`),
     eu.seq >= 2 && el("p", { class: "turbo" }, `🔥 ${eu.seq} acertos seguidos!`),
+    r.erradas?.includes(id) && r.dica && el("p", { class: "cartao gabarito" }, r.dica),
     r.resposta && el("p", { class: "cartao gabarito" }, "Resposta: ", el("b", {}, r.resposta)),
     el("p", {}, `Você está em ${eu.pos}º lugar`)), reacoes());
 }

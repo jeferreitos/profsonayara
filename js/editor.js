@@ -103,12 +103,25 @@ function campos(t, q) {
     }];
   }
 
-  const desenho = t === "desenho";
-  const [pEl, p] = caixa(desenho ? "O que a turma vai desenhar?" : "O que a turma vai inventar?", q?.p,
-    { placeholder: desenho ? "Engolir um sapo" : "Invente uma manchete usando voz passiva." });
-  return [desenho ? [pEl, dicaEl] : [pEl], () => {
+  if (t === "frase") {
+    const [pedidoEl, pedido] = caixa("Pedido", q?.p, { placeholder: "Monte uma manchete com sujeito composto." });
+    const partes = [0, 1, 2].map((k) => caixa(`Parte ${k + 1} da frase${k === 2 ? " (opcional)" : ""}`, q?.partes[k]?.join(" / "), {
+      maxLength: 400, placeholder: ["O gato e o rato / *O gato", "fugiram / dançaram / *fugiu", "na escola."][k] }));
+    const ajuda = el("p", { class: "miudo" }, "Separe os blocos com / e ponha * antes dos errados. O aluno escolhe um bloco de cada parte.");
+    return [[pedidoEl, ajuda, ...partes.map(([caixaEl]) => caixaEl), dicaEl], () => {
+      const lista = partes.map(([, input]) => limpo(input).split("/").map((b) => b.trim()).filter(Boolean)).filter((x) => x.length);
+      exigir(limpo(pedido), "Escreva o pedido.");
+      exigir(lista.length, "Preencha as partes da frase.");
+      exigir(lista.every((x) => x.length >= 2 && x.some(valeBloco)), "Cada parte precisa de pelo menos dois blocos, e um deles certo.");
+      exigir(lista.flat().some((b) => !valeBloco(b)), "Coloque pelo menos um bloco errado, com * na frente.");
+      return { p: limpo(pedido), partes: lista, dica: limpo(dica) };
+    }];
+  }
+
+  const [pEl, p] = caixa("O que a turma vai desenhar?", q?.p, { placeholder: "Engolir um sapo" });
+  return [[pEl, dicaEl], () => {
     exigir(limpo(p), "Escreva o tema.");
-    return { p: limpo(p), dica: desenho ? limpo(dica) : "" };
+    return { p: limpo(p), dica: limpo(dica) };
   }];
 }
 
